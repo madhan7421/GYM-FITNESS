@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AADUKALAM - Business Performance Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* Header Section */
+        .header-section {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .header-title {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .header-title h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .header-title p {
+            font-size: 18px;
+            color: #c2caad;
+            line-height: 1.4;
+        }
+
+        .time-filter {
+            display: flex;
+            gap: 4px;
+            border: 0.8px solid #ffffff;
+            border-radius: 4px;
+            padding: 4px;
+            background: #201f1f;
+            width: fit-content;
+        }
+
+        .time-filter button {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: #c2caad;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .time-filter button.active {
+            background: #131313;
+            color: #ffffff;
+        }
+
+        .time-filter button:hover {
+            color: #ffffff;
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            background: #131313;
+            border: 0.8px solid #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 250px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            border-color: #b2f800;
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .metric-icon {
+            width: 40px;
+            height: 40px;
+            background: #2a2a2a;
+            border: 0.8px solid #ffffff;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #c2caad;
+        }
+
+        .metric-badge {
+            background: #f7fee5;
+            color: #b2f800;
+            padding: 4px 8px;
+            border-radius: 2px;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .metric-badge.negative {
+            color: #8c9479;
+        }
+
+        .metric-value {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #c2caad;
+            font-family: 'Courier New', monospace;
+        }
+
+        .metric-number {
+            font-size: 40px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .metric-badge-status {
+            background: #2a2a2a;
+            color: #c2caad;
+            padding: 4px 8px;
+            border-radius: 2px;
+            font-size: 12px;
+            border: 0.8px solid #ffffff;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Charts & Alerts Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .content-card {
+            background: #131313;
+            border: 0.8px solid #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .card-title h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .card-title p {
+            font-size: 16px;
+            color: #c2caad;
+        }
+
+        .card-button {
+            background: transparent;
+            border: 0.8px solid #ffffff;
+            border-radius: 2px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c2caad;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.2s;
+        }
+
+        .card-button:hover {
+            border-color: #b2f800;
+            color: #b2f800;
+        }
+
+        /* Chart Placeholder */
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 300px;
+            background: #0a0a0a;
+            border-radius: 4px;
+            padding: 16px;
+        }
+
+        .chart-axis {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+            justify-content: space-around;
+            flex: 1;
+        }
+
+        .chart-bar {
+            width: 30px;
+            background: linear-gradient(to top, #b2f800, #d1fb66);
+            border-radius: 4px 4px 0 0;
+            min-height: 20px;
+        }
+
+        .chart-labels {
+            display: flex;
+            justify-content: space-around;
+            gap: 8px;
+            font-size: 10px;
+            color: #c2caad;
+            font-family: 'Courier New', monospace;
+            margin-top: 8px;
+        }
+
+        .chart-label {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Alerts Section */
+        .alerts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .alert-item {
+            background: #2a2a2a;
+            border: 0.8px solid #ffffff;
+            border-radius: 4px;
+            padding: 12px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .alert-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .alert-icon.success {
+            background: #c6c9c2;
+            color: #b2f800;
+        }
+
+        .alert-icon.milestone {
+            background: #f7fee5;
+            color: #b2f800;
+        }
+
+        .alert-icon.warning {
+            background: #e9ccce;
+            color: #ffb4ab;
+        }
+
+        .alert-content h4 {
+            font-size: 16px;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .alert-content p {
+            font-size: 13px;
+            color: #c2caad;
+        }
+
+        .alert-badge {
+            background: #93000a;
+            color: #ffdad6;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 500;
+            font-family: 'Courier New', monospace;
+            margin-left: auto;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Courier New', monospace;
+        }
+
+        table thead th {
+            background: transparent;
+            border-bottom: 0.8px solid #ffffff;
+            padding: 12px;
+            text-align: left;
+            font-size: 12px;
+            color: #c2caad;
+            font-weight: 500;
+        }
+
+        table tbody td {
+            border-top: 0.8px solid #ffffff;
+            padding: 16px 12px;
+            font-size: 14px;
+        }
+
+        table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .member-cell {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .member-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 2px;
+            background: #2a2a2a;
+            border: 0.8px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #c2caad;
+            flex-shrink: 0;
+        }
+
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 1px;
+        }
+
+        .status-badge {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 16px;
+            color: #c2caad;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 12px;
+            background: #b2f800;
+        }
+
+        .status-dot.inactive {
+            background: #424a33;
+        }
+
+        .plan-badge {
+            background: #2a2a2a;
+            color: #c2caad;
+            padding: 4px 8px;
+            border-radius: 2px;
+            font-size: 10px;
+        }
+
+        .plan-badge.premium {
+            color: #b2f800;
+        }
+
+        /* Heatmap */
+        .heatmap-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .heatmap-day-label {
+            text-align: center;
+            font-size: 10px;
+            color: #c2caad;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .heatmap-cell {
+            aspect-ratio: 1;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 0.8px solid rgba(194, 202, 173, 0.3);
+        }
+
+        .heatmap-cell:hover {
+            transform: scale(1.1);
+            border-color: #b2f800;
+            box-shadow: 0 0 8px rgba(178, 248, 0, 0.3);
+        }
+
+        .heatmap-legend {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #c2caad;
+            font-family: 'Courier New', monospace;
+        }
+
+        .heatmap-legend-colors {
+            display: flex;
+            gap: 4px;
+        }
+
+        .legend-box {
+            width: 12px;
+            height: 12px;
+            border-radius: 1px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: #131313;
+            border: 0.8px solid #ffffff;
+            border-radius: 8px;
+            padding: 32px;
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .form-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .form-section p {
+            font-size: 16px;
+            color: #c2caad;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #c2caad;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0a0a0a;
+            border: 0.8px solid #ffffff;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 14px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #b2f800;
+            background: #0f0f0f;
+            box-shadow: 0 0 8px rgba(178, 248, 0, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: #666666;
+        }
+
+        .form-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn-submit {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #b2f800, #d1fb66);
+            color: #0a0a0a;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(178, 248, 0, 0.3);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-payment {
+            padding: 12px 24px;
+            background: transparent;
+            color: #b2f800;
+            border: 0.8px solid #b2f800;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Courier New', monospace;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-payment:hover {
+            background: rgba(178, 248, 0, 0.1);
+            box-shadow: 0 4px 12px rgba(178, 248, 0, 0.2);
+        }
+
+        .form-message {
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .form-message.success {
+            background: rgba(178, 248, 0, 0.1);
+            color: #b2f800;
+            border: 0.8px solid #b2f800;
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(255, 180, 171, 0.1);
+            color: #ffb4ab;
+            border: 0.8px solid #ffb4ab;
+            display: block;
+        }
+
+        .btn-submit.loading {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px 12px;
+            }
+
+            .header-title h1 {
+                font-size: 24px;
+            }
+
+            .metrics-grid,
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            table thead th,
+            table tbody td {
+                padding: 8px 6px;
+            }
+
+            .card-title h3 {
+                font-size: 18px;
+            }
+
+            .metric-number {
+                font-size: 32px;
+            }
+        }
+
+        /* Color Palette for Heatmap */
+        .heat-1 { background: #fbfff2; }
+        .heat-2 { background: #f7fee5; }
+        .heat-3 { background: #f0fecc; }
+        .heat-4 { background: #e0fc99; }
+        .heat-5 { background: #d1fb66; }
+        .heat-6 { background: #c1f933; }
+        .heat-7 { background: #b2f800; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #131313;
+            border: 0.8px solid #ffffff;
+            border-radius: 8px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            color: #c2caad;
+            cursor: pointer;
+            line-height: 20px;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #b2f800;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header-section">
+            <div class="header-title">
+                <h1>Business Performance Overview</h1>
+                <p>Real-time telemetry and executive insights for the AADUKALAM facility operations.</p>
+            </div>
+            <div class="time-filter">
+                <button class="active">30 Days</button>
+                <button>90 Days</button>
+                <button>YTD</button>
+            </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon">
+                        <i class="material-icons">groups</i>
+                    </div>
+                    <div class="metric-badge">
+                        +12% <i class="material-icons" style="font-size: 14px;">trending_up</i>
+                    </div>
+                </div>
+                <div class="metric-value">
+                    <div class="metric-label">Total Members</div>
+                    <div class="metric-number">1,248</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon">
+                        <i class="material-icons">account_balance_wallet</i>
+                    </div>
+                    <div class="metric-badge">
+                        +8% <i class="material-icons" style="font-size: 14px;">trending_up</i>
+                    </div>
+                </div>
+                <div class="metric-value">
+                    <div class="metric-label">Monthly Revenue</div>
+                    <div class="metric-number">₹8.4L</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon">
+                        <i class="material-icons">published_with_changes</i>
+                    </div>
+                    <div class="metric-badge-status">Stable</div>
+                </div>
+                <div class="metric-value">
+                    <div class="metric-label">Member Retention</div>
+                    <div class="metric-number">94<span style="font-size: 24px; color: #c2caad;">%</span></div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon">
+                        <i class="material-icons">sports</i>
+                    </div>
+                    <div class="metric-badge negative">
+                        -2% <i class="material-icons" style="font-size: 14px;">trending_down</i>
+                    </div>
+                </div>
+                <div class="metric-value">
+                    <div class="metric-label">Coach Utilization</div>
+                    <div class="metric-number">88<span style="font-size: 24px; color: #c2caad;">%</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section (Audit Request) -->
+        <div class="form-section">
+            <h2>Get Free Audit</h2>
+            <p>Request a comprehensive audit of your facility for just ₹1. Fill in your details below:</p>
+            
+            <form id="auditForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="Enter your 10-digit phone number"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit" id="submitBtn">Submit & Get Audit Link</button>
+                    <a href="https://payments.cashfree.com/forms/getaudit" target="_blank" class="btn-payment">
+                        💳 Pay ₹1 for Free Audit
+                    </a>
+                </div>
+
+                <div class="form-message" id="formMessage"></div>
+            </form>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Revenue Growth Chart -->
+            <div class="content-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h3>Revenue Growth</h3>
+                        <p>Trailing 6 Months Analysis</p>
+                    </div>
+                    <button class="card-button" title="More options">
+                        <i class="material-icons">more_vert</i>
+                    </button>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-axis">
+                        <div class="chart-bar" style="height: 65%;"></div>
+                        <div class="chart-bar" style="height: 55%;"></div>
+                        <div class="chart-bar" style="height: 75%;"></div>
+                        <div class="chart-bar" style="height: 85%;"></div>
+                        <div class="chart-bar" style="height: 45%;"></div>
+                        <div class="chart-bar" style="height: 70%;"></div>
+                    </div>
+                    <div class="chart-labels">
+                        <div class="chart-label">JAN</div>
+                        <div class="chart-label">FEB</div>
+                        <div class="chart-label">MAR</div>
+                        <div class="chart-label">APR</div>
+                        <div class="chart-label">MAY</div>
+                        <div class="chart-label">JUN</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Alerts -->
+            <div class="content-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h3>System Alerts</h3>
+                    </div>
+                    <div class="alert-badge">3 NEW</div>
+                </div>
+                <div class="alerts-list">
+                    <div class="alert-item">
+                        <div class="alert-icon success">
+                            <i class="material-icons">event_available</i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>4 Pending Consultations</h4>
+                            <p>Requires immediate assignment to coaches.</p>
+                        </div>
+                    </div>
+
+                    <div class="alert-item">
+                        <div class="alert-icon milestone">
+                            <i class="material-icons">workspace_premium</i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Milestone: Arjun K.</h4>
+                            <p>Completed 100 days of consistent training.</p>
+                        </div>
+                    </div>
+
+                    <div class="alert-item">
+                        <div class="alert-icon warning">
+                            <i class="material-icons">warning</i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Equipment Maintenance</h4>
+                            <p>Treadmill #4 reported faulty by 2 members.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="card-button" style="margin-top: 24px; width: 100%; background: transparent; border: none; color: #b2f800; text-align: left; padding-left: 0;">
+                    VIEW ALL LOGS <i class="material-icons" style="font-size: 16px; margin-left: 8px;">arrow_forward</i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Recent Enrolments Table -->
+        <div class="content-card" style="margin-bottom: 32px;">
+            <div class="card-header">
+                <h3 style="font-size: 24px; font-weight: 600; color: #ffffff;">Recent Enrolments</h3>
+                <button class="card-button" style="border: 0.8px solid #ffffff;">Export CSV</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Plan Type</th>
+                            <th>Status</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="member-cell">
+                                    <div class="member-avatar">VS</div>
+                                    <span>Vikram Singh</span>
+                                </div>
+                            </td>
+                            <td><span class="plan-badge premium">PREMIUM</span></td>
+                            <td>
+                                <div class="status-badge">
+                                    <div class="status-dot"></div>
+                                    Active
+                                </div>
+                            </td>
+                            <td style="text-align: right; cursor: pointer;">→</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="member-cell">
+                                    <div class="member-avatar">PS</div>
+                                    <span>Priya Sharma</span>
+                                </div>
+                            </td>
+                            <td><span class="plan-badge">TRANSFORM</span></td>
+                            <td>
+                                <div class="status-badge">
+                                    <div class="status-dot inactive"></div>
+                                    Pending Onboarding
+                                </div>
+                            </td>
+                            <td style="text-align: right; cursor: pointer;">→</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="member-cell">
+                                    <div class="member-avatar">RC</div>
+                                    <span>Rahul Chahar</span>
+                                </div>
+                            </td>
+                            <td><span class="plan-badge">STARTER</span></td>
+                            <td>
+                                <div class="status-badge">
+                                    <div class="status-dot"></div>
+                                    Active
+                                </div>
+                            </td>
+                            <td style="text-align: right; cursor: pointer;">→</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Facility Heatmap -->
+        <div class="content-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>Facility Heatmap</h3>
+                </div>
+                <i class="material-icons" style="color: #c2caad;">info</i>
+            </div>
+            <p style="color: #c2caad; font-size: 13px; margin-bottom: 24px;">Peak physical facility and app usage hours over the last 7 days.</p>
+            
+            <div class="heatmap-container">
+                <div>
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;">
+                        <div class="heatmap-day-label">M</div>
+                        <div class="heatmap-day-label">T</div>
+                        <div class="heatmap-day-label">W</div>
+                        <div class="heatmap-day-label">T</div>
+                        <div class="heatmap-day-label">F</div>
+                        <div class="heatmap-day-label">S</div>
+                        <div class="heatmap-day-label">S</div>
+
+                        <!-- Week 1 -->
+                        <div class="heatmap-cell heat-3"></div>
+                        <div class="heatmap-cell heat-4"></div>
+                        <div class="heatmap-cell heat-3"></div>
+                        <div class="heatmap-cell heat-5"></div>
+                        <div class="heatmap-cell heat-4"></div>
+                        <div class="heatmap-cell heat-6"></div>
+
+                        <!-- Week 2 -->
+                        <div class="heatmap-cell heat-4"></div>
+                        <div class="heatmap-cell heat-2"></div>
+                        <div class="heatmap-cell heat-2"></div>
+                        <div class="heatmap-cell heat-1"></div>
+                        <div class="heatmap-cell heat-3"></div>
+                        <div class="heatmap-cell heat-2"></div>
+                        <div class="heatmap-cell heat-5"></div>
+
+                        <!-- Week 3 -->
+                        <div class="heatmap-cell heat-6"></div>
+                        <div class="heatmap-cell heat-6"></div>
+                        <div class="heatmap-cell heat-7"></div>
+                        <div class="heatmap-cell heat-6"></div>
+                        <div class="heatmap-cell heat-7"></div>
+                        <div class="heatmap-cell heat-5"></div>
+                        <div class="heatmap-cell heat-4"></div>
+
+                        <!-- Week 4 -->
+                        <div class="heatmap-cell heat-3"></div>
+                    </div>
+                </div>
+                
+                <div class="heatmap-legend">
+                    <span>LOW</span>
+                    <div class="heatmap-legend-colors">
+                        <div class="legend-box heat-2"></div>
+                        <div class="legend-box heat-4"></div>
+                        <div class="legend-box heat-6"></div>
+                        <div class="legend-box heat-7"></div>
+                    </div>
+                    <span>HIGH</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbymI8X5HuzP4FMsQBHoHYncWpzbaRjuui1-eLnkJLIt0uGHWyc5tvoeXo_N2gzFEaZI/exec';
+
+        // Form submission handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const submitBtn = document.getElementById('submitBtn');
+            const messageDiv = document.getElementById('formMessage');
+
+            // Get form values
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const phone = phoneInput.value.trim();
+
+            // Validate
+            if (!name || !email || !phone) {
+                showError(messageDiv, 'Please fill all required fields');
+                return;
+            }
+
+            if (!/^\d{10}$/.test(phone)) {
+                showError(messageDiv, 'Phone number must be 10 digits');
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showError(messageDiv, 'Please enter a valid email');
+                return;
+            }
+
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+            submitBtn.textContent = 'Submitting...';
+
+            // Build URL with parameters
+            const url = SCRIPT_URL + '?' + new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone
+            }).toString();
+
+            // Submit via GET with no-cors
+            fetch(url, {
+                method: 'GET',
+                mode: 'no-cors'
+            })
+            .then(() => {
+                // Success - response is opaque, so we can't check it
+                showSuccess(messageDiv, 'Your request has been submitted! You will receive the audit link shortly.');
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+                submitBtn.textContent = 'Submit & Get Audit Link';
+            })
+            .catch((error) => {
+                // Failure
+                showError(messageDiv, 'Network error. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+                submitBtn.textContent = 'Submit & Get Audit Link';
+                console.error('Fetch error:', error);
+            });
+        }
+
+        function showSuccess(messageDiv, message) {
+            messageDiv.textContent = message;
+            messageDiv.className = 'form-message success';
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+                messageDiv.className = 'form-message';
+            }, 5000);
+        }
+
+        function showError(messageDiv, message) {
+            messageDiv.textContent = message;
+            messageDiv.className = 'form-message error';
+        }
+
+        // Time filter buttons
+        document.querySelectorAll('.time-filter button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.time-filter button').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Card buttons
+        document.querySelectorAll('.card-button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                // Could implement dropdown menu here
+            });
+        });
+
+        // Heatmap interactivity
+        document.querySelectorAll('.heatmap-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                this.style.transform = 'scale(1.15)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Smooth scroll for links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Log page load
+        console.log('Dashboard loaded successfully');
+        console.log('AppScript URL:', SCRIPT_URL);
+    </script>
+</body>
+</html>
